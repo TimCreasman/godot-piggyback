@@ -64,3 +64,6 @@ func _on_secret_button_pressed() -> void:
 
 func _on_chat_send_pressed() -> void:
 	_on_line_edit_text_submitted($UI/chat_input.text)
+
+func _on_back_button_pressed() -> void:
+	piggyback_room.close()

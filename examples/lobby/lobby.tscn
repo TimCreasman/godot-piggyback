@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d0yexpwulxnyb"]
 
 [ext_resource type="Script" uid="uid://2gcuu3kbujf1" path="res://examples/lobby/lobby.gd" id="1_vobbu"]
+[ext_resource type="PackedScene" uid="uid://0axuht6fx4q1" path="res://examples/shared/back_button.tscn" id="2_rsxhv"]
 
 [node name="Lobby" type="Node2D" unique_id=192771558]
 script = ExtResource("1_vobbu")
@@ -71,6 +72,10 @@ offset_right = 521.0
 offset_bottom = 753.0
 disabled = true
 text = "Leave"
+
+[node name="back_button" parent="." unique_id=1814648280 instance=ExtResource("2_rsxhv")]
+offset_right = 45.0
+offset_bottom = 31.0
 
 [connection signal="empty_clicked" from="room_list" to="." method="_on_room_list_empty_clicked"]
 [connection signal="item_selected" from="room_list" to="." method="_on_room_list_item_selected"]

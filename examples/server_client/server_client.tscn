@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://3et0tj88k3vy"]
 
 [ext_resource type="Script" uid="uid://b86wcno0k7t3j" path="res://examples/server_client/server_client.gd" id="1_k0lsr"]
+[ext_resource type="PackedScene" uid="uid://0axuht6fx4q1" path="res://examples/shared/back_button.tscn" id="2_at6k1"]
 
 [node name="ServerClient" type="Node2D" unique_id=971716466]
 script = ExtResource("1_k0lsr")
@@ -68,6 +69,10 @@ offset_right = 843.0
 offset_bottom = 773.0
 text = "
 "
+
+[node name="back_button" parent="." unique_id=1814648280 instance=ExtResource("2_at6k1")]
+offset_right = 45.0
+offset_bottom = 31.0
 
 [connection signal="pressed" from="start_server" to="." method="_on_start_server_pressed"]
 [connection signal="pressed" from="start_client" to="." method="_on_start_client_pressed"]

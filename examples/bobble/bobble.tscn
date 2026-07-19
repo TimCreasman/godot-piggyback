@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dskg1evbw1dv"]
 
 [ext_resource type="Script" uid="uid://bik6jdwhy6qyx" path="res://examples/bobble/bobble.gd" id="1_67bh4"]
+[ext_resource type="PackedScene" uid="uid://0axuht6fx4q1" path="res://examples/shared/back_button.tscn" id="2_hr3n7"]
 
 [node name="Bobble" type="Node2D" unique_id=151652299]
 script = ExtResource("1_67bh4")
@@ -11,9 +12,9 @@ position = Vector2(0, -1)
 [node name="UI" type="Control" parent="." unique_id=213608503]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -8.0
-offset_right = 1189.0
-offset_bottom = 802.0
+offset_top = 1.0
+offset_right = 1197.0
+offset_bottom = 803.0
 
 [node name="chat_history" type="RichTextLabel" parent="UI" unique_id=136450270]
 layout_mode = 0
@@ -51,6 +52,24 @@ offset_right = 1186.0
 offset_bottom = 778.0
 text = "Send"
 
+[node name="id" type="Label" parent="UI" unique_id=1837067524]
+layout_mode = 0
+offset_left = 1093.0
+offset_top = 588.0
+offset_right = 1133.0
+offset_bottom = 611.0
+
+[node name="back_button" parent="UI" unique_id=1814648280 instance=ExtResource("2_hr3n7")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 1
+grow_vertical = 1
+
 [connection signal="text_submitted" from="UI/chat_input" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="UI/secret_button" to="." method="_on_secret_button_pressed"]
 [connection signal="pressed" from="UI/chat_send" to="." method="_on_chat_send_pressed"]
+[connection signal="pressed" from="UI/back_button" to="." method="_on_back_button_pressed"]
