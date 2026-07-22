@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b86wcno0k7t3j" path="res://examples/server_client/server_client.gd" id="1_k0lsr"]
 [ext_resource type="PackedScene" uid="uid://0axuht6fx4q1" path="res://examples/shared/menu_buttons.tscn" id="2_at6k1"]
+[ext_resource type="Resource" uid="uid://bsc3fmm4ut3e2" path="res://examples/shared/resources/connected_peers.tres" id="2_nynnt"]
 
 [node name="ServerClient" type="Node2D" unique_id=971716466]
 script = ExtResource("1_k0lsr")
+connected_peers = ExtResource("2_nynnt")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=815401282]
 

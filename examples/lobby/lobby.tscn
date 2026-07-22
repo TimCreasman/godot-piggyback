@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://d0yexpwulxnyb"]
 
 [ext_resource type="Script" uid="uid://2gcuu3kbujf1" path="res://examples/lobby/lobby.gd" id="1_vobbu"]
+[ext_resource type="Resource" uid="uid://bsc3fmm4ut3e2" path="res://examples/shared/resources/connected_peers.tres" id="2_dhx8c"]
 [ext_resource type="PackedScene" uid="uid://0axuht6fx4q1" path="res://examples/shared/menu_buttons.tscn" id="2_rsxhv"]
 
 [node name="Lobby" type="Node2D" unique_id=192771558]
 script = ExtResource("1_vobbu")
+connected_peers = ExtResource("2_dhx8c")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1692871154]
 

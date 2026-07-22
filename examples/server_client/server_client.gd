@@ -3,6 +3,7 @@ extends Node2D
 var server_room: PiggybackRoom
 var client_room: PiggybackRoom
 
+@export var connected_peers : ConnectedPeers
 
 @onready var _start_server = %start_server
 @onready var _server_roomid_edit = %server_roomid_edit
@@ -23,9 +24,11 @@ func _on_start_server_pressed():
 	server_room.peer_joined.connect(func(_id: int, peer: PiggybackPeer):
 		_logs.text += "[Server] Peer joined (id=%s)\n" % [peer.id]
 	)
+	server_room.peer_joined.connect(connected_peers.add_peer)
 	server_room.peer_left.connect(func(_id: int, peer: PiggybackPeer):
 		_logs.text += "[Server] Peer left (id=%s)\n" % [peer.id]
 	)
+	server_room.peer_left.connect(connected_peers.remove_peer)
 
 func _on_start_client_pressed():
 	_start_client.disabled = true
@@ -36,9 +39,11 @@ func _on_start_client_pressed():
 	client_room.peer_joined.connect(func(_id: int, peer: PiggybackPeer):
 		_logs.text += "[Client] Peer joined (id=%s)\n" % [peer.id]
 	)
+	client_room.peer_joined.connect(connected_peers.add_peer)
 	client_room.peer_left.connect(func(_id: int, peer: PiggybackPeer):
 		_logs.text += "[Client] Peer left (id=%s)\n" % [peer.id]
 	)
+	client_room.peer_left.connect(connected_peers.remove_peer)
 
 func _on_client_roomid_edit_text_changed(new_text):
 	_start_client.disabled = new_text.length() == 0

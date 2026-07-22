@@ -1,5 +1,7 @@
 extends Node2D
 
+@export var connected_peers : ConnectedPeers
+
 var _lobby := PiggybackLobby.new({ "identifier": "com.matcha.examples.lobby" })
 var _selected_room
 
@@ -27,6 +29,8 @@ func _ready():
 func _on_joined_room(room: PiggybackRoom):
 	room.peer_joined.connect(self._on_peer_joined_room)
 	room.peer_left.connect(self._on_peer_left_room)
+	room.peer_joined.connect(connected_peers.add_peer)
+	room.peer_left.connect(connected_peers.remove_peer)
 	_room_join_btn.disabled = true
 	_room_create_btn.disabled = true
 	_room_log.text = "You joined the room: %s\n" % [room.id]
