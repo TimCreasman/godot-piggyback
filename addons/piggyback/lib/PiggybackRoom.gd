@@ -43,11 +43,11 @@ var _config: RoomConfig
 
 var _state := State.NEW # Internal state
 var _peer_id := Utils.gen_id()
+# TODO this should use the full range of rpc ids
+var _rpc_id := Utils.gen_id(9, "123456789")
 var _connections: Array[PiggybackConnection] = [] # A list of connections used to share/get offers/answers
 var _connected_peers = {}
 
-var rpc_id:
-	get: return get_unique_id()
 var peer_id:
 	get: return _peer_id
 var type:
@@ -178,11 +178,11 @@ func _remove_unanswered_offer(offer_id: String) -> void:
 	if offer != null:
 		offer.close()
 
-func _create_offer() -> PiggybackPeer:
+func _create_offer(rpc_id = str(generate_unique_id())) -> PiggybackPeer:
 	if is_client and has_peer(1): return # We already created the host offer. So lets ignore the offer creating
 
 	var offer_peer := PiggybackPeer.create_offer_peer()
-	var offer_rpc_id := 1 if is_client else generate_unique_id()
+	var offer_rpc_id := 1 if is_client else rpc_id.to_int()
 	add_peer(offer_peer, offer_rpc_id)
 
 	if offer_peer.start() == OK:

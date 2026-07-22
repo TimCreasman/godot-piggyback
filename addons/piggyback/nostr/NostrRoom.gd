@@ -9,7 +9,7 @@ func _init(config:={}):
 	super._init(config)
 
 func _create_connection(url: String) -> PiggybackConnection:
-	var connection:= NostrConnection.new(url, _peer_id, _secp256k1)
+	var connection:= NostrConnection.new(url, _peer_id, str(get_unique_id()), _secp256k1)
 	connection.got_announcement.connect(self._on_got_announcement.bind(connection))
 	connection.got_offer.connect(self._on_got_offer.bind(connection))
 	connection.got_answer.connect(self._on_got_answer.bind(connection))
@@ -27,13 +27,13 @@ func _on_got_offer(offer: PiggybackConnection.Response, client: PiggybackConnect
 
 	var offer_peer = find_peer({ "id": offer.peer_id })
 	if offer_peer == null: # Create peer if not known at this time
-		offer_peer = _create_offer()
+		offer_peer = _create_offer(offer.rpc_id)
 		offer_peer.id = offer.peer_id
 
 	# Ignore offers from peers with lower alphabetical peer_ids, this prevents offer glare in a mesh network
 	if is_mesh and peer_id >= offer_peer.id: 
 		# In order to keep the mesh alive, we treat the incomming offer as if it were the peer announcing
-		_create_offer_from_announcement(offer_peer.id, client)
+		_create_offer_from_announcement(offer, client)
 		return
 
 	if is_client and offer.peer_id != _config.room_id: return # Ignore offers from others than host (in client mode)
@@ -59,19 +59,19 @@ func _on_got_answer(answer: PiggybackConnection.Response, client: PiggybackConne
 
 # Methods specific to this protocol
 
-func _create_offer_from_announcement(peer_id: String, client: PiggybackConnection) -> void:
-	var offer_peer = find_peer({ "id": peer_id })
+func _create_offer_from_announcement(response: PiggybackConnection.Response, client: PiggybackConnection) -> void:
+	var offer_peer = find_peer({ "id": response.peer_id })
 	if offer_peer == null: # Create peer if not known at this time
-		offer_peer = _create_offer()
-		offer_peer.id = peer_id
+		offer_peer = _create_offer(response.rpc_id)
+		offer_peer.id = response.peer_id
 	if not offer_peer: return
 
 	if not offer_peer.session_description_created.is_connected(client.offer):
-		offer_peer.session_description_created.connect(client.offer.bind(_config.room_id, peer_id))
+		offer_peer.session_description_created.connect(client.offer.bind(_config.room_id, response.peer_id))
 
 func _on_got_announcement(announce: PiggybackConnection.Response, relay_client: PiggybackConnection) -> void:
 	if announce.info_hash != _config.room_id: return
 	if find_peer({ "id": announce.peer_id }) != null: return # Ignore if the peer is already known
 	if is_client and announce.peer_id != _config.room_id: return # Ignore offers from others than host (in client mode)
 
-	_create_offer_from_announcement(announce.peer_id, relay_client)
+	_create_offer_from_announcement(announce, relay_client)

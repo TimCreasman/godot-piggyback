@@ -10,6 +10,7 @@ class Response:
 	var info_hash: String # The info_hash which the repsonse belongs to
 	var peer_id: String # The self_id of the other peer (who've sent it)
 	var offer_id: String # The offer_id that this offer/answer belongs to
+	var rpc_id: String # A random int id for how the peer is known over rpc authority
 	var sdp: String # The sdp (webrtc session description) of the other peer
 
 # Signals
@@ -24,6 +25,7 @@ signal got_announcement(announce: Response) # Emitted when we got an answer
 # Members
 var _socket: WebSocketClient # An internal reference to the websocket client
 var _self_id: String # Our self_id that is used to identify us
+var _rpc_id: String # A valid rpc id to identify us for systems that rely on rpc sync
 var _url: String # The tracker we are connected to
 var _protocol: PiggybackRoom.Protocol
 
@@ -36,10 +38,11 @@ var self_id:
 	get: return _self_id
 
 # Constructor
-func _init(url: String, protocol := PiggybackRoom.Protocol.NOSTR, peer_id:=Utils.gen_id()) -> void:
+func _init(url: String, protocol := PiggybackRoom.Protocol.NOSTR, peer_id:=Utils.gen_id(), rpc_id := Utils.gen_id(9, "123456789")) -> void:
 	_url = url
 	_protocol = protocol
 	_self_id = peer_id
+	_rpc_id = rpc_id
 
 	_socket = WebSocketClient.new(_url, {
 		"mode": WebSocketClient.Mode.JSON,

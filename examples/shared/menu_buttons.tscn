@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckuwcdh7uv60r" path="res://examples/shared/back_button.gd" id="1_ke4r8"]
 [ext_resource type="Script" uid="uid://c5lvuvebbx5oy" path="res://examples/shared/info_button.gd" id="2_eiwqu"]
-[ext_resource type="PackedScene" uid="uid://bd84typwjfrw4" path="res://peer_id_panel.tscn" id="3_qes2c"]
+[ext_resource type="PackedScene" uid="uid://bd84typwjfrw4" path="res://examples/shared/peer_id_panel.tscn" id="3_qes2c"]
 
 [node name="menu_buttons" type="FlowContainer" unique_id=1540046139]
 offset_right = 411.0

@@ -5,12 +5,12 @@ extends PiggybackConnection
 ## Only uses seven of the available relays for now. Batching should be introduced before this entire array gets used
 const DEFAULT_RELAY_URLS: Array[String] = [
 	"wss://basspistol.org",
-	"wss://bucket.coracle.social",
-	"wss://chorus.almostmachines.dev",
-	"wss://chorus.pjv.me",
-	"wss://communities.nos.social",
-	"wss://ftp.halifax.rwth-aachen.de/nostr",
-	"wss://hol.is",
+	# "wss://bucket.coracle.social",
+	# "wss://chorus.almostmachines.dev",
+	# "wss://chorus.pjv.me",
+	# "wss://communities.nos.social",
+	# "wss://ftp.halifax.rwth-aachen.de/nostr",
+	# "wss://hol.is",
 	# "wss://hornetstorage.net/relay",
 	# "wss://koru.bitcointxoko.org",
 	# "wss://nos.lol",
@@ -78,8 +78,8 @@ const _event_msg_type = "EVENT"
 var _pubkey
 var _secp256k1
 
-func _init(url: String, peer_id:=Utils.gen_id(), secp256k1: Secp256k1 = Secp256k1.new()) -> void:
-	super._init(url, PiggybackRoom.Protocol.NOSTR, peer_id)
+func _init(url: String, peer_id:=Utils.gen_id(), rpc_id := Utils.gen_id(9, "123456789"), secp256k1: Secp256k1 = Secp256k1.new()) -> void:
+	super._init(url, PiggybackRoom.Protocol.NOSTR, peer_id, rpc_id)
 	_secp256k1 = secp256k1
 	_pubkey = secp256k1.get_public_key().hex_encode()
 
@@ -87,7 +87,8 @@ func _on_answer(info_hash: String, to_peer_id: String, _offer_id: String, sdp: S
 	var content = JSON.stringify({
 		"info_hash": info_hash,
 		"peer_id": _self_id,
-		"answer": sdp
+		"answer": sdp,
+		"rpc_id": _rpc_id
 	})
 
 	_socket.send(_create_event(info_hash + to_peer_id, content))
@@ -97,7 +98,8 @@ func _on_offer(sdp: String, info_hash: String, to_peer_id: String) -> void:
 	var content = JSON.stringify({
 		"info_hash": info_hash,
 		"peer_id": _self_id,
-		"offer": sdp
+		"offer": sdp,
+		"rpc_id": _rpc_id
 	})
 
 	_socket.send(_create_event(info_hash + to_peer_id, content))
@@ -107,6 +109,7 @@ func _on_announce(info_hash: String, _offers: Array) -> void:
 	var content = JSON.stringify({
 		"info_hash": info_hash,
 		"peer_id": _self_id,
+		"rpc_id": _rpc_id
 	})
 
 	_socket.send(_create_event(info_hash, content))
@@ -138,6 +141,7 @@ func _on_message(data) -> void:
 		var response := Response.new()
 		response.info_hash = content.info_hash
 		response.peer_id = content.peer_id
+		response.rpc_id = content.rpc_id
 
 		# Ignore events sent by me
 		if content.peer_id == _self_id:
