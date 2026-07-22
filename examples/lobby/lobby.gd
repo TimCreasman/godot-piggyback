@@ -1,8 +1,15 @@
 extends Node2D
 
-@onready var _room_list: ItemList = $room_list
 var _lobby := PiggybackLobby.new({ "identifier": "com.matcha.examples.lobby" })
 var _selected_room
+
+@onready var _room_join_btn = $CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer/room_join_btn
+@onready var _room_create_btn = $CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer/room_create_btn
+@onready var _room_leave_btn = $CanvasLayer/UI/VBoxContainer/HBoxContainer/current_room/VBoxContainer/room_leave_btn
+@onready var _room_name_edit = $CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer/room_name_edit
+
+@onready var _room_list: ItemList = $CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer/room_list
+@onready var _room_log = $CanvasLayer/UI/VBoxContainer/HBoxContainer/current_room/VBoxContainer/room_log
 
 func _init():
 	_lobby.joined_room.connect(self._on_joined_room)
@@ -20,16 +27,16 @@ func _ready():
 func _on_joined_room(room: PiggybackRoom):
 	room.peer_joined.connect(self._on_peer_joined_room)
 	room.peer_left.connect(self._on_peer_left_room)
-	$room_join_btn.disabled = true
-	$room_create_btn.disabled = true
-	$current_room/room_log.text = "You joined the room: %s\n" % [room.id]
-	$current_room/room_leave_btn.disabled = false
+	_room_join_btn.disabled = true
+	_room_create_btn.disabled = true
+	_room_log.text = "You joined the room: %s\n" % [room.id]
+	_room_leave_btn.disabled = false
 
 func _on_left_room(_room: PiggybackRoom):
-	$current_room/room_log.text += "You left the room\n"
-	$current_room/room_leave_btn.disabled = true
-	$room_join_btn.disabled = false
-	$room_create_btn.disabled = false
+	_room_log.text += "You left the room\n"
+	_room_leave_btn.disabled = true
+	_room_join_btn.disabled = false
+	_room_create_btn.disabled = false
 
 func _on_room_created(room: Dictionary) -> void:
 	var room_name = "Unnamed room (%s)" % [room.id]
@@ -58,26 +65,26 @@ func _on_room_closed(room: Dictionary) -> void:
 		return
 
 func _on_peer_joined_room(_rpc_id: int, peer: PiggybackPeer):
-	$current_room/room_log.text += "Peer joined the room (id: %s)\n" % [peer.id]
+	_room_log.text += "Peer joined the room (id: %s)\n" % [peer.id]
 
 func _on_peer_left_room(_rpc_id: int, peer: PiggybackPeer):
-	$current_room/room_log.text += "Peer left the room (id: %s)\n" % [peer.id]
+	_room_log.text += "Peer left the room (id: %s)\n" % [peer.id]
 
 # UI Callbacks
 func _on_room_create_btn_pressed() -> void:
 	if _lobby.current_room != null: return
-	_lobby.create_room({ "name": $room_name_edit.text })
+	_lobby.create_room({ "name": _room_name_edit.text })
 
 func _on_room_list_item_selected(index: int):
 	if _lobby.current_room != null: return
 	_selected_room = _room_list.get_item_metadata(index)
-	$room_join_btn.disabled = false
+	_room_join_btn.disabled = false
 
 func _on_room_list_empty_clicked(_at_position, _mouse_button_index):
 	if _lobby.current_room != null: return
 	_room_list.deselect_all()
 	_selected_room = null
-	$room_join_btn.disabled = true
+	_room_join_btn.disabled = true
 
 func _on_room_leave_btn_pressed():
 	if _lobby.current_room == null: return

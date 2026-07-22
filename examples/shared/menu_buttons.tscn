@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://0axuht6fx4q1"]
+
+[ext_resource type="Script" uid="uid://ckuwcdh7uv60r" path="res://examples/shared/back_button.gd" id="1_ke4r8"]
+[ext_resource type="Script" uid="uid://c5lvuvebbx5oy" path="res://examples/shared/info_button.gd" id="2_eiwqu"]
+[ext_resource type="PackedScene" uid="uid://bd84typwjfrw4" path="res://peer_id_panel.tscn" id="3_qes2c"]
+
+[node name="menu_buttons" type="FlowContainer" unique_id=1540046139]
+offset_right = 411.0
+offset_bottom = 31.0
+
+[node name="back_button" type="Button" parent="." unique_id=1814648280]
+layout_mode = 2
+text = "Back"
+script = ExtResource("1_ke4r8")
+
+[node name="info_button" type="Button" parent="." unique_id=1339102090]
+layout_mode = 2
+text = "Info"
+script = ExtResource("2_eiwqu")
+
+[node name="info_panel_popup" parent="." unique_id=662998015 instance=ExtResource("3_qes2c")]
+unique_name_in_owner = true
+visible = false
+
+[connection signal="pressed" from="back_button" to="back_button" method="_on_pressed"]
+[connection signal="pressed" from="info_button" to="info_button" method="_on_pressed"]

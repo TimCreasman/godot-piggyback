@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ConnectedPeers" format=3 uid="uid://bsc3fmm4ut3e2"]
+
+[ext_resource type="Script" uid="uid://c6wot6kn1nmat" path="res://examples/shared/resources/connected_peers.gd" id="1_exvle"]
+
+[resource]
+script = ExtResource("1_exvle")
+metadata/_custom_type_script = "uid://c6wot6kn1nmat"
