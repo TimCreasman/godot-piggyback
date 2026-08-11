@@ -1,79 +1,101 @@
 [gd_scene format=3 uid="uid://d0yexpwulxnyb"]
 
 [ext_resource type="Script" uid="uid://2gcuu3kbujf1" path="res://examples/lobby/lobby.gd" id="1_vobbu"]
+[ext_resource type="Resource" uid="uid://bsc3fmm4ut3e2" path="res://examples/shared/resources/connected_peers.tres" id="2_dhx8c"]
+[ext_resource type="PackedScene" uid="uid://0axuht6fx4q1" path="res://examples/shared/menu_buttons.tscn" id="2_rsxhv"]
 
 [node name="Lobby" type="Node2D" unique_id=192771558]
 script = ExtResource("1_vobbu")
+connected_peers = ExtResource("2_dhx8c")
 
-[node name="room_label" type="Label" parent="." unique_id=585356821]
-offset_left = 234.0
-offset_top = 20.0
-offset_right = 307.0
-offset_bottom = 43.0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1692871154]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=2143122766]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=279941755]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="menu_buttons" parent="CanvasLayer/UI/VBoxContainer" unique_id=1814648280 instance=ExtResource("2_rsxhv")]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/VBoxContainer" unique_id=1092144366]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="room_list_control" type="Control" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer" unique_id=361367212]
+custom_minimum_size = Vector2(66.745, 87.39)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control" unique_id=1199089701]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="room_label" type="Label" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer" unique_id=585356821]
+layout_mode = 2
 text = "Room list"
 
-[node name="room_list" type="ItemList" parent="." unique_id=183380281]
-offset_left = 31.0
-offset_top = 55.0
-offset_right = 509.0
-offset_bottom = 663.0
+[node name="room_list" type="ItemList" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer" unique_id=183380281]
+layout_mode = 2
+size_flags_vertical = 3
 
-[node name="room_name_edit" type="TextEdit" parent="." unique_id=1432546055]
-offset_left = 32.0
-offset_top = 679.0
-offset_right = 430.0
-offset_bottom = 711.0
-placeholder_text = "Room name"
-
-[node name="room_create_btn" type="Button" parent="." unique_id=601333384]
-offset_left = 436.0
-offset_top = 680.0
-offset_right = 507.0
-offset_bottom = 711.0
-text = "Create"
-
-[node name="room_join_btn" type="Button" parent="." unique_id=1075170087]
-offset_left = 32.0
-offset_top = 721.0
-offset_right = 184.0
-offset_bottom = 752.0
+[node name="room_join_btn" type="Button" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer" unique_id=1075170087]
+layout_mode = 2
 disabled = true
 text = "Join selected room"
 
-[node name="current_room" type="Control" parent="." unique_id=2068878697]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 611.0
-offset_right = 1197.0
-offset_bottom = 798.0
+[node name="room_name_edit" type="TextEdit" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer" unique_id=1432546055]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+placeholder_text = "Room name"
 
-[node name="room_label" type="Label" parent="current_room" unique_id=1241096393]
-layout_mode = 0
-offset_left = 250.0
-offset_top = 23.0
-offset_right = 356.0
-offset_bottom = 46.0
+[node name="room_create_btn" type="Button" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer" unique_id=601333384]
+layout_mode = 2
+text = "Create"
+
+[node name="current_room" type="Control" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer" unique_id=2068878697]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/current_room" unique_id=104683216]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="room_label" type="Label" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/current_room/VBoxContainer" unique_id=1241096393]
+layout_mode = 2
 text = "Current room"
 
-[node name="room_log" type="RichTextLabel" parent="current_room" unique_id=1925088578]
-layout_mode = 0
-offset_left = 25.0
-offset_top = 75.0
-offset_right = 530.0
-offset_bottom = 707.0
+[node name="room_log" type="RichTextLabel" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/current_room/VBoxContainer" unique_id=1925088578]
+layout_mode = 2
+size_flags_vertical = 3
 scroll_following = true
 
-[node name="room_leave_btn" type="Button" parent="current_room" unique_id=1313715311]
-layout_mode = 0
-offset_left = 468.0
-offset_top = 722.0
-offset_right = 521.0
-offset_bottom = 753.0
+[node name="room_leave_btn" type="Button" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/current_room/VBoxContainer" unique_id=1313715311]
+layout_mode = 2
 disabled = true
-text = "Leave"
+text = "Leave Room"
 
-[connection signal="empty_clicked" from="room_list" to="." method="_on_room_list_empty_clicked"]
-[connection signal="item_selected" from="room_list" to="." method="_on_room_list_item_selected"]
-[connection signal="pressed" from="room_create_btn" to="." method="_on_room_create_btn_pressed"]
-[connection signal="pressed" from="room_join_btn" to="." method="_on_room_join_btn_pressed"]
-[connection signal="pressed" from="current_room/room_leave_btn" to="." method="_on_room_leave_btn_pressed"]
+[connection signal="empty_clicked" from="CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer/room_list" to="." method="_on_room_list_empty_clicked"]
+[connection signal="item_selected" from="CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer/room_list" to="." method="_on_room_list_item_selected"]
+[connection signal="pressed" from="CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer/room_join_btn" to="." method="_on_room_join_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer/room_create_btn" to="." method="_on_room_create_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/VBoxContainer/HBoxContainer/current_room/VBoxContainer/room_leave_btn" to="." method="_on_room_leave_btn_pressed"]

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://mp13uchlt83l"]
+
+[ext_resource type="Script" uid="uid://bd2bdauuu3v5a" path="res://examples/root.gd" id="1_ipn3o"]
+
+[node name="root" type="Node2D" unique_id=533398450]
+script = ExtResource("1_ipn3o")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1370025363]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1520269580]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.5
+offset_top = -50.5
+offset_right = 59.5
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bobble_btn" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1477355482]
+layout_mode = 2
+text = "Bobble (mesh)"
+
+[node name="lobby_btn" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=809286168]
+layout_mode = 2
+text = "Lobby"
+
+[node name="server_client_btn" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=2098243391]
+layout_mode = 2
+text = "Server / Client"
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/bobble_btn" to="." method="_on_bobble_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/lobby_btn" to="." method="_on_lobby_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/server_client_btn" to="." method="_on_server_client_btn_pressed"]

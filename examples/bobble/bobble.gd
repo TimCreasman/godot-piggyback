@@ -1,12 +1,17 @@
 extends Node2D
 const PlayerComponent := preload("./components/player.tscn")
 
+@export var connected_peers : ConnectedPeers
+
 var piggyback_room := PiggybackRoom.create_mesh_room()
 var players := {}
 var local_player:
 	get:
 		if not piggyback_room.peer_id in players: return null
 		return players[piggyback_room.peer_id]
+
+@onready var _ui_chat_history = $CanvasLayer/UI/VBoxContainer/chat_history
+@onready var _ui_chat_input = $CanvasLayer/UI/VBoxContainer/HBoxContainer/chat_input
 
 func _init():
 	piggyback_room.peer_joined.connect(self._on_peer_joined)
@@ -16,6 +21,9 @@ func _enter_tree():
 	multiplayer.multiplayer_peer = piggyback_room
 
 func _ready():
+	# Connect resource to signal
+	piggyback_room.peer_joined.connect(connected_peers.add_peer)
+	piggyback_room.peer_left.connect(connected_peers.remove_peer)
 	_add_player(piggyback_room.peer_id, multiplayer.get_unique_id()) # Add ourself
 
 func _add_player(peer_id: String, authority_id: int) -> void:
@@ -44,7 +52,7 @@ func _on_peer_left(_peer_rpc_id: int, peer: PiggybackPeer) -> void:
 	_remove_player(peer.id)
 
 func _on_peer_chat(message: String, peer: PiggybackPeer) -> void:
-	$UI/chat_history.text += "\n%s: %s" % [peer.id, message]
+	_ui_chat_history.text += "\n%s: %s" % [peer.id, message]
 	players[peer.id].set_message(message)
 
 func _on_peer_secret(peer: PiggybackPeer) -> void:
@@ -54,8 +62,8 @@ func _on_peer_secret(peer: PiggybackPeer) -> void:
 # UI Callbacks
 func _on_line_edit_text_submitted(new_text) -> void:
 	if new_text == "": return
-	$UI/chat_input.text = ""
-	$UI/chat_history.text += "\n%s (Me): %s" % [piggyback_room.peer_id, new_text]
+	_ui_chat_input.text = ""
+	_ui_chat_history.text += "\n%s (Me): %s" % [piggyback_room.peer_id, new_text]
 	local_player.set_message(new_text)
 	piggyback_room.send_event("chat", [new_text])
 
@@ -63,4 +71,7 @@ func _on_secret_button_pressed() -> void:
 	piggyback_room.send_event("secret")
 
 func _on_chat_send_pressed() -> void:
-	_on_line_edit_text_submitted($UI/chat_input.text)
+	_on_line_edit_text_submitted(_ui_chat_input.text)
+
+func _on_back_button_pressed() -> void:
+	piggyback_room.close()

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bd84typwjfrw4"]
+
+[ext_resource type="Script" uid="uid://ceruirjvtif7x" path="res://examples/shared/peer_id_panel.gd" id="1_cd4nu"]
+[ext_resource type="Resource" uid="uid://bsc3fmm4ut3e2" path="res://examples/shared/resources/connected_peers.tres" id="2_v71p2"]
+[ext_resource type="Script" uid="uid://d0vme0f48oe1b" path="res://rpc_id_label.gd" id="3_2i2pr"]
+
+[node name="PopupPanel" type="Popup" unique_id=486213684]
+oversampling_override = 1.0
+size = Vector2i(642, 369)
+visible = true
+
+[node name="peer_id_panel" type="Control" parent="." unique_id=1481321886]
+layout_mode = 3
+anchor_right = 2.8380003
+anchor_bottom = 2.05
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 638.0
+offset_bottom = 365.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cd4nu")
+connected_peers = ExtResource("2_v71p2")
+
+[node name="peer_list" type="ItemList" parent="peer_id_panel" unique_id=862576558]
+layout_mode = 0
+offset_top = 23.0
+offset_right = 634.0
+offset_bottom = 384.0
+item_count = 1
+
+[node name="Label" type="Label" parent="peer_id_panel" unique_id=591614582]
+layout_mode = 0
+offset_right = 634.0
+offset_bottom = 361.0
+text = "Connected Peers:"
+horizontal_alignment = 1
+script = ExtResource("3_2i2pr")

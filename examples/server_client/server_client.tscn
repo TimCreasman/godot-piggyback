@@ -1,74 +1,114 @@
 [gd_scene format=3 uid="uid://3et0tj88k3vy"]
 
 [ext_resource type="Script" uid="uid://b86wcno0k7t3j" path="res://examples/server_client/server_client.gd" id="1_k0lsr"]
+[ext_resource type="PackedScene" uid="uid://0axuht6fx4q1" path="res://examples/shared/menu_buttons.tscn" id="2_at6k1"]
+[ext_resource type="Resource" uid="uid://bsc3fmm4ut3e2" path="res://examples/shared/resources/connected_peers.tres" id="2_nynnt"]
 
 [node name="ServerClient" type="Node2D" unique_id=971716466]
 script = ExtResource("1_k0lsr")
+connected_peers = ExtResource("2_nynnt")
 
-[node name="Label" type="Label" parent="." unique_id=1246634480]
-offset_left = 234.0
-offset_top = 183.0
-offset_right = 284.0
-offset_bottom = 206.0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=815401282]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1596235257]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=1445481274]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="menu_buttons" parent="CanvasLayer/UI/VBoxContainer" unique_id=1814648280 instance=ExtResource("2_at6k1")]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/VBoxContainer" unique_id=789454848]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer" unique_id=647796062]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="ServerContainer" type="VBoxContainer" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1537129277]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer/ServerContainer" unique_id=1246634480]
+layout_mode = 2
+size_flags_horizontal = 4
 text = "Server"
 
-[node name="Label2" type="Label" parent="." unique_id=868178780]
-offset_left = 851.0
-offset_top = 191.0
-offset_right = 923.0
-offset_bottom = 214.0
-text = "Client"
-
-[node name="start_server" type="Button" parent="." unique_id=994650683]
-offset_left = 211.0
-offset_top = 228.0
-offset_right = 311.0
-offset_bottom = 259.0
+[node name="start_server" type="Button" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer/ServerContainer" unique_id=994650683]
+unique_name_in_owner = true
+layout_mode = 2
 text = "Start Server"
 
-[node name="start_client" type="Button" parent="." unique_id=1991514105]
-offset_left = 828.0
-offset_top = 234.0
-offset_right = 923.0
-offset_bottom = 265.0
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer/ServerContainer" unique_id=343104830]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer/ServerContainer/HBoxContainer" unique_id=1939464022]
+layout_mode = 2
+text = "Room id:"
+
+[node name="server_roomid_edit" type="LineEdit" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer/ServerContainer/HBoxContainer" unique_id=1494895037]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+editable = false
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer" unique_id=1956953108]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="ClientContainer" type="VBoxContainer" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=425585132]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Label2" type="Label" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer2/ClientContainer" unique_id=868178780]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Client"
+
+[node name="start_client" type="Button" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer2/ClientContainer" unique_id=1991514105]
+unique_name_in_owner = true
+layout_mode = 2
 disabled = true
 text = "Start Client"
 
-[node name="server_roomid_edit" type="LineEdit" parent="." unique_id=1494895037]
-offset_left = 105.0
-offset_top = 287.0
-offset_right = 415.0
-offset_bottom = 318.0
-editable = false
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer2/ClientContainer" unique_id=1429783952]
+layout_mode = 2
 
-[node name="Label3" type="Label" parent="." unique_id=1939464022]
-offset_left = 28.0
-offset_top = 290.0
-offset_right = 97.0
-offset_bottom = 313.0
+[node name="Label4" type="Label" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer2/ClientContainer/HBoxContainer" unique_id=1192238225]
+layout_mode = 2
 text = "Room id:"
 
-[node name="Label4" type="Label" parent="." unique_id=1192238225]
-offset_left = 654.0
-offset_top = 290.0
-offset_right = 713.0
-offset_bottom = 313.0
-text = "Room id:"
+[node name="client_roomid_edit" type="LineEdit" parent="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer2/ClientContainer/HBoxContainer" unique_id=1242406904]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="client_roomid_edit" type="LineEdit" parent="." unique_id=1242406904]
-offset_left = 727.0
-offset_top = 286.0
-offset_right = 1034.0
-offset_bottom = 317.0
-
-[node name="logs" type="RichTextLabel" parent="." unique_id=1259328446]
-offset_left = 354.0
-offset_top = 384.0
-offset_right = 843.0
-offset_bottom = 773.0
+[node name="logs" type="RichTextLabel" parent="CanvasLayer/UI/VBoxContainer" unique_id=1259328446]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
 text = "
 "
 
-[connection signal="pressed" from="start_server" to="." method="_on_start_server_pressed"]
-[connection signal="pressed" from="start_client" to="." method="_on_start_client_pressed"]
-[connection signal="text_changed" from="client_roomid_edit" to="." method="_on_client_roomid_edit_text_changed"]
+[connection signal="pressed" from="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer/ServerContainer/start_server" to="." method="_on_start_server_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer2/ClientContainer/start_client" to="." method="_on_start_client_pressed"]
+[connection signal="text_changed" from="CanvasLayer/UI/VBoxContainer/HBoxContainer/MarginContainer2/ClientContainer/HBoxContainer/client_roomid_edit" to="." method="_on_client_roomid_edit_text_changed"]
