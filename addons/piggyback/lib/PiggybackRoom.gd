@@ -15,7 +15,6 @@ enum Mode { MESH, CLIENT, SERVER }
 ## The protocol to exchange offers/answer over. Currently only webtorrent trackers and nostr relays are supported.
 enum Protocol { TRACKER, NOSTR }
 
-
 class RoomConfig:
 	var offer_pool_size: int ## The population of the offer peer pool. Defaults to 40.
 	var offer_timeout: int ## The ttl for an offer peer. Defaults to 120.
@@ -43,8 +42,6 @@ var _config: RoomConfig
 
 var _state := State.NEW # Internal state
 var _peer_id := Utils.gen_id()
-# TODO this should use the full range of rpc ids
-var _rpc_id := Utils.gen_id(9, "123456789")
 var _connections: Array[PiggybackConnection] = [] # A list of connections used to share/get offers/answers
 var _connected_peers = {}
 
