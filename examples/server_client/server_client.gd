@@ -13,9 +13,16 @@ var client_room: PiggybackRoom
 
 @onready var _logs = %logs
 
+@export var room_config_resource : RoomConfigResource
+
+func _ready():
+	pass
+
 func _on_start_server_pressed():
+	room_config_resource.config.room_mode = PiggybackRoom.Mode.SERVER
+
 	_start_server.disabled = true
-	server_room = PiggybackRoom.create_server_room()
+	server_room = PiggybackRoom.create_server_room(room_config_resource.config.to_dict())
 	_server_roomid_edit.text = server_room.id
 	_client_roomid_edit.text = server_room.id
 	_start_client.disabled = false
@@ -31,9 +38,11 @@ func _on_start_server_pressed():
 	server_room.peer_left.connect(connected_peers.remove_peer)
 
 func _on_start_client_pressed():
+	room_config_resource.config.room_mode = PiggybackRoom.Mode.CLIENT
+
 	_start_client.disabled = true
 	_client_roomid_edit.editable = false
-	client_room = PiggybackRoom.create_client_room(_client_roomid_edit.text)
+	client_room = PiggybackRoom.create_client_room(_client_roomid_edit.text, room_config_resource.config.to_dict())
 	_logs.text += "[Client] Joined (room_id=%s)\n" % [_client_roomid_edit.text]
 
 	client_room.peer_joined.connect(func(_id: int, peer: PiggybackPeer):

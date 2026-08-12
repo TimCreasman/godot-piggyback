@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://mp13uchlt83l"]
 
 [ext_resource type="Script" uid="uid://bd2bdauuu3v5a" path="res://examples/root.gd" id="1_ipn3o"]
+[ext_resource type="PackedScene" uid="uid://cxrwkxf4lh2ag" path="res://examples/shared/room_config_popup.tscn" id="2_oheny"]
 
 [node name="root" type="Node2D" unique_id=533398450]
 script = ExtResource("1_ipn3o")
@@ -32,6 +33,19 @@ text = "Lobby"
 layout_mode = 2
 text = "Server / Client"
 
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=1245780544]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="room_config_btn" type="Button" parent="CanvasLayer/VBoxContainer/MarginContainer" unique_id=1166393418]
+layout_mode = 2
+text = "Room Config"
+
+[node name="room_config_popup" parent="." unique_id=1415356443 instance=ExtResource("2_oheny")]
+unique_name_in_owner = true
+visible = false
+
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/bobble_btn" to="." method="_on_bobble_btn_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/lobby_btn" to="." method="_on_lobby_btn_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/server_client_btn" to="." method="_on_server_client_btn_pressed"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/MarginContainer/room_config_btn" to="." method="_on_room_config_btn_button_down"]
