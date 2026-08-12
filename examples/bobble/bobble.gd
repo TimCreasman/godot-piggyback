@@ -3,7 +3,10 @@ const PlayerComponent := preload("./components/player.tscn")
 
 @export var connected_peers : ConnectedPeers
 
-var piggyback_room := PiggybackRoom.create_mesh_room()
+var piggyback_room := PiggybackRoom.create_mesh_room({
+	"protocol": PiggybackRoom.Protocol.NOSTR,
+})
+
 var players := {}
 var local_player:
 	get:
