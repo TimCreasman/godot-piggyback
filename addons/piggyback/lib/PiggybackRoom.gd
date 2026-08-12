@@ -25,7 +25,7 @@ class RoomConfig:
 	var room_mode: Mode ## See Mode
 	var auto_start: bool ## Start the offer exchange on initialization. Defaults to true.
 
-	func _init(config = {}):
+	func _init(config: Dictionary = {}):
 		offer_pool_size = config.get("offer_pool_size", 40)
 		offer_timeout = config.get("offer_timeout", 120)
 		identifier = config.get("identifer", "com.piggyback.default")
@@ -34,6 +34,18 @@ class RoomConfig:
 		room_mode = config.get("room_mode", Mode.MESH)
 		auto_start = config.get("auto_start", true)
 		room_id = config.get("room_id", identifier.sha1_text().substr(0, 20))
+
+	func to_dict() -> Dictionary:
+		return {
+			offer_pool_size = offer_pool_size,
+			offer_timeout = offer_timeout,
+			identifier = identifier,
+			protocol = protocol,
+			socket_urls = socket_urls,
+			room_id = room_id,
+			room_mode = room_mode,
+			auto_start = auto_start
+		}
 
 signal peer_joined(rpc_id: int, peer: PiggybackPeer) # Emitted when a peer joined the room
 signal peer_left(rpc_id: int, peer: PiggybackPeer) # Emitted when a peer left the room
@@ -164,11 +176,15 @@ func __poll():
 	_on_poll()
 
 @abstract
-func _on_got_offer(offer: PiggybackConnection.Response, tracker_client: PiggybackConnection) -> void
+func _on_got_offer(offer: PiggybackConnection.Response, tracker_client: PiggybackConnection) -> void;
 
 @abstract
-func _on_got_answer(answer: PiggybackConnection.Response, client: PiggybackConnection) -> void
+func _on_got_answer(answer: PiggybackConnection.Response, client: PiggybackConnection) -> void;
 
+## Disconnects from the main loop and closes the connection
+func disconnect_and_close():
+	Engine.get_main_loop().process_frame.disconnect(self.__poll)
+	close()
 
 func _remove_unanswered_offer(offer_id: String) -> void:
 	var offer := find_peer({ "answered": false, "offer_id": offer_id })

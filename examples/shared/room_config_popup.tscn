@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://cxrwkxf4lh2ag"]
+
+[ext_resource type="Script" uid="uid://dwojmedktkrew" path="res://examples/shared/room_config_popup.gd" id="1_n2e7l"]
+[ext_resource type="Resource" uid="uid://bu0ditnep366o" path="res://examples/shared/resources/room_config.tres" id="2_b702i"]
+
+[node name="RoomConfigPopup" type="PopupPanel" unique_id=1239166158]
+transparent_bg = false
+oversampling_override = 1.0
+size = Vector2i(430, 259)
+visible = true
+script = ExtResource("1_n2e7l")
+room_config_resource = ExtResource("2_b702i")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=196359057]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 426.0
+offset_bottom = 255.0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1841015765]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/HBoxContainer" unique_id=705110308]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="IdentifierLabel" type="Label" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=1563855874]
+layout_mode = 2
+text = "Identifier"
+
+[node name="Identifier" type="LineEdit" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=1194060636]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "The human readable identifier for this room. Defaults to \"com.piggyback.default\""
+
+[node name="ProtocolLabel" type="Label" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=951610460]
+layout_mode = 2
+text = "Protocol"
+
+[node name="Protocol" type="OptionButton" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=970427629]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Which protocol to use. Defaults to Nostr Relays."
+item_count = 2
+popup/item_0/text = "WebTorrent Tracker"
+popup/item_0/id = 0
+popup/item_1/text = "Nostr Relay"
+popup/item_1/id = 1
+
+[node name="OfferPoolSizeLabel" type="Label" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=1314022636]
+layout_mode = 2
+text = "Offer Pool Size"
+
+[node name="OfferPoolSize" type="SpinBox" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=1942789181]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "The population of the offer peer pool. Defaults to 40. Only necessary for Web Torrent Trackers."
+min_value = 1.0
+value = 1.0
+editable = false
+
+[node name="OfferTimeoutLabel" type="Label" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=1601171263]
+layout_mode = 2
+text = "Offer Timeout"
+
+[node name="OfferTimeout" type="SpinBox" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=1583211042]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "The ttl for an offer peer. Defaults to 120. Only necessary for Web Torrent Trackers."
+editable = false
+
+[node name="SocketUrlsLabel" type="Label" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=1375018565]
+layout_mode = 2
+text = "Socket Urls"
+
+[node name="SocketUrls" type="ItemList" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=523954861]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "An array of websocket urls to connect to. Defaults to the list defined in each connection class."
+select_mode = 2
+max_text_lines = 3
+auto_height = true
+
+[node name="AutoStartLabel" type="Label" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=2071775878]
+layout_mode = 2
+text = "Auto Start"
+
+[node name="AutoStart" type="CheckButton" parent="MarginContainer/HBoxContainer/GridContainer" unique_id=2104697616]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Start the offer exchange on initialization. Defaults to true."
+
+[node name="Close button" type="Button" parent="MarginContainer/HBoxContainer" unique_id=1409615006]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "Close"
+
+[connection signal="button_down" from="MarginContainer/HBoxContainer/Close button" to="." method="_on_close_button_button_down"]

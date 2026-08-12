@@ -2,10 +2,9 @@ extends Node2D
 const PlayerComponent := preload("./components/player.tscn")
 
 @export var connected_peers : ConnectedPeers
+@export var room_config_resource : RoomConfigResource
 
-var piggyback_room := PiggybackRoom.create_mesh_room({
-	"protocol": PiggybackRoom.Protocol.NOSTR,
-})
+var piggyback_room : PiggybackRoom
 
 var players := {}
 var local_player:
@@ -16,18 +15,23 @@ var local_player:
 @onready var _ui_chat_history = $CanvasLayer/UI/VBoxContainer/chat_history
 @onready var _ui_chat_input = $CanvasLayer/UI/VBoxContainer/HBoxContainer/chat_input
 
-func _init():
+func _ready():
+	print("ready")
+	var config = room_config_resource.config
+	config.room_mode = PiggybackRoom.Mode.MESH
+	piggyback_room = PiggybackRoom.create_mesh_room(config.to_dict())
+
 	piggyback_room.peer_joined.connect(self._on_peer_joined)
 	piggyback_room.peer_left.connect(self._on_peer_left)
 
-func _enter_tree():
 	multiplayer.multiplayer_peer = piggyback_room
 
-func _ready():
 	# Connect resource to signal
 	piggyback_room.peer_joined.connect(connected_peers.add_peer)
 	piggyback_room.peer_left.connect(connected_peers.remove_peer)
 	_add_player(piggyback_room.peer_id, multiplayer.get_unique_id()) # Add ourself
+
+	%menu_buttons.back_button_down.connect(_on_back_button_pressed)
 
 func _add_player(peer_id: String, authority_id: int) -> void:
 	if peer_id in players: return # That peer is already known
@@ -53,6 +57,8 @@ func _on_peer_joined(peer_rpc_id: int, peer: PiggybackPeer) -> void:
 
 func _on_peer_left(_peer_rpc_id: int, peer: PiggybackPeer) -> void:
 	_remove_player(peer.id)
+	if players.size() == 1:
+		pass
 
 func _on_peer_chat(message: String, peer: PiggybackPeer) -> void:
 	_ui_chat_history.text += "\n%s: %s" % [peer.id, message]
@@ -77,4 +83,4 @@ func _on_chat_send_pressed() -> void:
 	_on_line_edit_text_submitted(_ui_chat_input.text)
 
 func _on_back_button_pressed() -> void:
-	piggyback_room.close()
+	piggyback_room.disconnect_and_close()

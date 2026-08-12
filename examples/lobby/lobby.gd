@@ -1,8 +1,9 @@
 extends Node2D
 
 @export var connected_peers : ConnectedPeers
+@export var room_config_resource : RoomConfigResource
 
-var _lobby := PiggybackLobby.new({ "identifier": "com.matcha.examples.lobby" })
+var _lobby : PiggybackLobby
 var _selected_room
 
 @onready var _room_join_btn = $CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer/room_join_btn
@@ -13,14 +14,15 @@ var _selected_room
 @onready var _room_list: ItemList = $CanvasLayer/UI/VBoxContainer/HBoxContainer/room_list_control/VBoxContainer/room_list
 @onready var _room_log = $CanvasLayer/UI/VBoxContainer/HBoxContainer/current_room/VBoxContainer/room_log
 
-func _init():
+func _ready():
+	_lobby = PiggybackLobby.new(room_config_resource.config.to_dict())
+
 	_lobby.joined_room.connect(self._on_joined_room)
 	_lobby.left_room.connect(self._on_left_room)
 	_lobby.room_created.connect(self._on_room_created)
 	_lobby.room_updated.connect(self._on_room_updated)
 	_lobby.room_closed.connect(self._on_room_closed)
 
-func _ready():
 	_lobby.create_room({ "name": "Test" })
 
 # Private methods

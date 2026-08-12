@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://bik6jdwhy6qyx" path="res://examples/bobble/bobble.gd" id="1_67bh4"]
 [ext_resource type="Resource" uid="uid://bsc3fmm4ut3e2" path="res://examples/shared/resources/connected_peers.tres" id="2_8pg3f"]
 [ext_resource type="PackedScene" uid="uid://0axuht6fx4q1" path="res://examples/shared/menu_buttons.tscn" id="2_hr3n7"]
+[ext_resource type="Resource" uid="uid://bu0ditnep366o" path="res://examples/shared/resources/room_config.tres" id="3_pr1ys"]
 
 [node name="Bobble" type="Node2D" unique_id=151652299]
 script = ExtResource("1_67bh4")
 connected_peers = ExtResource("2_8pg3f")
+room_config_resource = ExtResource("3_pr1ys")
 metadata/_edit_lock_ = true
 
 [node name="Players" type="Node2D" parent="." unique_id=1645763062]
@@ -25,6 +27,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="menu_buttons" parent="CanvasLayer/UI" unique_id=1814648280 instance=ExtResource("2_hr3n7")]
+unique_name_in_owner = true
 layout_mode = 1
 offset_right = 88.0
 vertical = true

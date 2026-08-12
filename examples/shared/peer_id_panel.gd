@@ -24,7 +24,6 @@ func _peer_item_text(peer_rpc_id: int, peer: PiggybackPeer) -> String:
 
 func _find_peer_item(peer_text) -> int:
 	for i in peer_list.item_count:
-		print(peer_list.get_item_text(i))
 		if peer_list.get_item_text(i) == peer_text:
 			return i
 	return -1

@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="RoomConfigResource" format=3 uid="uid://bu0ditnep366o"]
+
+[ext_resource type="Script" uid="uid://lcjekovdatyq" path="res://examples/shared/resources/room_config.gd" id="1_hf5ww"]
+
+[resource]
+script = ExtResource("1_hf5ww")

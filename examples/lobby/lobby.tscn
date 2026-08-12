@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://2gcuu3kbujf1" path="res://examples/lobby/lobby.gd" id="1_vobbu"]
 [ext_resource type="Resource" uid="uid://bsc3fmm4ut3e2" path="res://examples/shared/resources/connected_peers.tres" id="2_dhx8c"]
 [ext_resource type="PackedScene" uid="uid://0axuht6fx4q1" path="res://examples/shared/menu_buttons.tscn" id="2_rsxhv"]
+[ext_resource type="Resource" uid="uid://bu0ditnep366o" path="res://examples/shared/resources/room_config.tres" id="3_vvld0"]
 
 [node name="Lobby" type="Node2D" unique_id=192771558]
 script = ExtResource("1_vobbu")
 connected_peers = ExtResource("2_dhx8c")
+room_config_resource = ExtResource("3_vvld0")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1692871154]
 
